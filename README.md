@@ -1,7 +1,28 @@
-# caelestia
+# Caelith
+
+🍎 Caelestia fork with Apple Liquid Glass UI - A stunning Hyprland rice inspired by iOS 26's liquid glass design language.
 
 This is the main repo of the caelestia dots and contains the user configs for
 apps. This repo also includes an install script to install the entire dots.
+
+## 🍎 Liquid Glass Installation
+
+Before installing, you need to add the liquid-glass plugin to Hyprland:
+
+```sh
+# Update hyprpm headers
+hyprpm update
+
+# Add the liquid-glass plugin
+hyprpm add https://github.com/xiaoxigua-1/liquid-glass-plugin-hyprpm
+
+# Enable the plugin
+hyprpm enable liquid-glass
+```
+
+> [!NOTE]
+> The liquid-glass plugin provides the authentic Apple Liquid Glass effect
+> with edge refraction, chromatic aberration, fresnel glow, and specular highlights.
 
 ## Installation
 
@@ -76,6 +97,15 @@ to install them.
 Then copy or symlink the `hypr`, `foot`, `fish`, `fastfetch`, `uwsm` and `btop` folders to the
 `$XDG_CONFIG_HOME` (usually `~/.config`) directory. e.g. `hypr -> ~/.config/hypr`.
 Copy `starship.toml` to `$XDG_CONFIG_HOME/starship.toml`.
+
+#### Installing Waybar configs (with Liquid Glass styling):
+
+Copy or symlink the `waybar` folder to `$XDG_CONFIG_HOME/waybar`.
+The `style.css` includes Apple-style glassmorphism with backdrop blur effects.
+
+```sh
+ln -s waybar ~/.config/waybar
+```
 
 #### Installing Spicetify configs:
 

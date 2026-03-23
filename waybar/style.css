@@ -1,0 +1,230 @@
+/* ═══════════════════════════════════════════════════════════════════
+   🍎 CAELITH - LIQUID GLASS WAYBAR STYLING
+   Apple-style glassmorphism inspired by iOS 26
+   ═══════════════════════════════════════════════════════════════════ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "SF Pro Display", "Roboto", sans-serif;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#network,
+#pulseaudio,
+#tray,
+#mode,
+#idle_inhibitor,
+#custom-power,
+#mpris {
+    color: #ffffff;
+    
+    /* 🍎 Liquid Glass Background */
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
+    
+    /* Glass blur effect */
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    
+    /* Subtle inner shadow for depth */
+    box-shadow: 
+        0 4px 30px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    margin: 12px 8px;
+    padding: 8px 16px;
+    
+    /* Smooth transitions */
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Hover effect - subtle glow */
+#clock:hover,
+#battery:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#network:hover,
+#pulseaudio:hover,
+#tray:hover,
+#idle_inhibitor:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 8px 40px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Special styling for clock - center of display */
+#clock {
+    font-size: 140px;
+    font-weight: bold;
+    color: #ffffff;
+    
+    /* Extra glass effect for main clock */
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    
+    padding: 20px 40px;
+    margin: 20px;
+    
+    /* Text shadow for legibility */
+    text-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+#clock:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Battery states */
+#battery.charging,
+#battery.plugged {
+    color: #4ade80;
+}
+
+#battery.warning:not(.charging) {
+    background: rgba(255, 200, 0, 0.15);
+    border-color: rgba(255, 200, 0, 0.3);
+    color: #ffcc00;
+}
+
+#battery.critical {
+    background: rgba(255, 80, 80, 0.2);
+    border-color: rgba(255, 80, 80, 0.4);
+    color: #ff5050;
+    animation: pulse-critical 1s ease-in-out infinite;
+}
+
+@keyframes pulse-critical {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* CPU & Memory */
+#cpu.warning,
+#memory.warning {
+    color: #ffcc00;
+}
+
+#cpu.critical,
+#memory.critical {
+    color: #ff5050;
+}
+
+/* Temperature */
+#temperature.critical {
+    background: rgba(255, 80, 80, 0.2);
+    border-color: rgba(255, 80, 80, 0.4);
+    color: #ff5050;
+}
+
+/* Network */
+#network.disconnected {
+    background: rgba(255, 80, 80, 0.15);
+    border-color: rgba(255, 80, 80, 0.3);
+    color: #ff5050;
+}
+
+/* Audio */
+#pulseaudio.muted {
+    color: #888888;
+    background: rgba(136, 136, 136, 0.1);
+    border-color: rgba(136, 136, 136, 0.2);
+}
+
+/* Tray icons */
+#tray {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+}
+
+#tray > .passive {
+    -gtk-icon-filter: brightness(0.7);
+}
+
+#tray > .active {
+    -gtk-icon-filter: none;
+}
+
+/* Module spacing */
+#idle_inhibitor {
+    margin-left: 16px;
+}
+
+#custom-power {
+    margin-right: 16px;
+    background: rgba(255, 80, 80, 0.15);
+    border-color: rgba(255, 80, 80, 0.3);
+    color: #ff5050;
+}
+
+#custom-power:hover {
+    background: rgba(255, 80, 80, 0.25);
+}
+
+/* MPRIS / Media */
+#mpris.playing,
+#mpris.paused {
+    background: rgba(194, 193, 255, 0.12);
+    border-color: rgba(194, 193, 255, 0.25);
+}
+
+#mpris.stopped {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DYNAMIC COLOR SUPPORT - adapts to current wallpaper theme
+   ═══════════════════════════════════════════════════════════════════ */
+
+window#waybar.modules-center {
+    background: transparent;
+}
+
+/* Floating modules style */
+#workspaces {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 8px 16px;
+    margin: 12px;
+}
+
+#workspaces button {
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: 0 4px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+#workspaces button.urgent {
+    background: rgba(255, 80, 80, 0.3);
+    color: #ff5050;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
