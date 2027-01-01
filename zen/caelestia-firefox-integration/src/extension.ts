@@ -125,15 +125,25 @@ const darkReaderColours = (scheme: Message) => ({
     [`${scheme.mode}SchemeBackgroundColor`]: `#${scheme.colours.surface}`,
 });
 
-let darkReader: browser.runtime.Port | null = browser.runtime.connect("addon@darkreader.org");
-darkReader.onDisconnect.addListener(() => {
-    console.log("DarkReader disconnected:", darkReader?.error);
-    darkReader = null;
-});
+let darkReader: browser.runtime.Port | null = null;
 
-browser.runtime.connectNative("caelestiafox").onMessage.addListener(msg => {
-    console.log("Received message:", msg);
+function getDarkReader() {
+    if (darkReader) return darkReader;
+    try {
+        const port = browser.runtime.connect("addon@darkreader.org");
+        darkReader = port;
+        port.onDisconnect.addListener(() => {
+            // An earlier port must not clear a replacement connection.
+            if (darkReader === port) darkReader = null;
+        });
+        return port;
+    } catch {
+        // DarkReader is optional; native Firefox/Zen theming still works.
+        return null;
+    }
+}
 
+async function applyScheme(msg: unknown) {
     const res = msg as Message;
     const colours = Object.fromEntries(Object.entries(res.colours).map(([n, c]) => [n, `#${c}`])) as unknown as Colours;
     const theme: browser._manifest.ThemeType = {
@@ -143,13 +153,28 @@ browser.runtime.connectNative("caelestiafox").onMessage.addListener(msg => {
             content_color_scheme: res.mode,
         },
     };
-    browser.theme.update(theme);
-    console.log("Theme updated:", theme);
+    await browser.theme.update(theme);
+    console.log("Theme updated.");
 
-    if (darkReader !== null) {
-        darkReader.postMessage({ type: "setTheme", data: darkReaderColours(res) });
-        console.log("DarkReader theme updated.");
+    const port = getDarkReader();
+    if (port !== null) {
+        try {
+            port.postMessage({ type: "setTheme", data: darkReaderColours(res) });
+            console.log("DarkReader theme updated.");
+        } catch {
+            if (darkReader === port) darkReader = null;
+            console.warn("DarkReader unavailable; browser theme was still updated.");
+        }
     }
+}
+
+// Preserve scheme order even if a browser theme update takes time. A failed
+// update must not prevent the next one or leave an unhandled rejection.
+let pendingUpdate = Promise.resolve();
+browser.runtime.connectNative("caelestiafox").onMessage.addListener(msg => {
+    pendingUpdate = pendingUpdate.then(() => applyScheme(msg)).catch(err => {
+        console.warn("Could not apply theme:", err);
+    });
 });
 
 console.log("CaelestiaFox started.");
